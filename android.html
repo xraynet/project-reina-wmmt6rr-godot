@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Step by step: install the Project Reina APK, put the resource pack ZIP into Download/input, let the game unpack it, then pick a car. Includes troubleshooting.">
+<meta name="keywords" content="WMMT6RR Android, Project Reina APK, resource pack import, Download/input, Godot Android port, 安卓安装教程, 资源包导入">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://xraynet.github.io/project-reina-wmmt6rr-godot/android.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Project Reina">
+<meta property="og:title" content="WMMT6RR Android Install Guide — Project Reina (Godot Fan Port)">
+<meta property="og:description" content="Step by step: install the Project Reina APK, put the resource pack ZIP into Download/input, let the game unpack it, then pick a car. Includes troubleshooting.">
+<meta property="og:url" content="https://xraynet.github.io/project-reina-wmmt6rr-godot/android.html">
+<meta property="og:image" content="https://xraynet.github.io/project-reina-wmmt6rr-godot/assets/icon.png">
+<meta property="og:image:alt" content="Project Reina">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WMMT6RR Android Install Guide — Project Reina (Godot Fan Port)">
+<meta name="twitter:description" content="Step by step: install the Project Reina APK, put the resource pack ZIP into Download/input, let the game unpack it, then pick a car. Includes troubleshooting.">
+<meta name="twitter:image" content="https://xraynet.github.io/project-reina-wmmt6rr-godot/assets/icon.png">
+<script type="application/ld+json" id="ld-json-page">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://xraynet.github.io/project-reina-wmmt6rr-godot/android.html#webpage",
+      "url": "https://xraynet.github.io/project-reina-wmmt6rr-godot/android.html",
+      "name": "WMMT6RR Android Install Guide — Project Reina",
+      "description": "Install the Project Reina APK, put the resource pack ZIP into Download/input, let the game unpack it, then pick a car.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Install Project Reina on Android",
+      "description": "Install the fan-made WMMT6RR Godot port on Android and import the resource pack.",
+      "totalTime": "PT15M",
+      "tool": [ { "@type": "HowToTool", "name": "Android phone with enough free storage" } ],
+      "supply": [ { "@type": "HowToSupply", "name": "Project Reina APK" }, { "@type": "HowToSupply", "name": "Resource pack ZIP" } ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Install the APK", "text": "Open the file manager, find the Project Reina APK and tap it to install." },
+        { "@type": "HowToStep", "position": 2, "name": "Place the resource pack", "text": "Put the resource pack ZIP into Download/input. Keep it zipped, do not extract." },
+        { "@type": "HowToStep", "position": 3, "name": "Launch and import", "text": "Open the game, choose the resource pack, or let it unpack the ZIP from the input folder automatically." },
+        { "@type": "HowToStep", "position": 4, "name": "Pick a car", "text": "Swipe through the car list and long-press a car card to open the tuning screen." }
+      ]
+    }
+  ]
+}
+</script>
+<title>Project Reina — WMMT6RR Godot · Android Install &amp; Resource Import Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f1115;
+    --panel: #1a1d24;
+    --panel-2: #22262f;
+    --line: #2e333d;
+    --text: #eceff3;
+    --muted: #9aa3b0;
+    --accent: #ff5a3c;
+    --accent-soft: rgba(255, 90, 60, 0.14);
+    --blue: #4ea1ff;
+    --pad-x: 20px;
+  }
+  html, body { background: var(--bg); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0 var(--pad-x) 64px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap;
+    margin: 0 calc(var(--pad-x) * -1) 18px;
+    padding: 12px var(--pad-x);
+    background: rgba(15, 17, 21, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-star {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  }
+  .nav-star:hover { border-color: rgba(255, 90, 60, 0.5); }
+  .nav-star .s { color: #ffc247; }
+  .nav-dc {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  }
+  .nav-dc .d { color: #8b9cff; }
+  .nav-dc[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+  .nav-dc.unlocked { background: rgba(88, 101, 242, 0.18); border-color: rgba(88, 101, 242, 0.6); }
+  .nav-dc.unlocked .d { color: #a8b4ff; }
+  .nav-dc::after {
+    content: attr(data-tip);
+    position: absolute; top: calc(100% + 9px); right: 0;
+    background: #22262f; border: 1px solid var(--line); color: var(--text);
+    padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 500; white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); z-index: 60;
+    opacity: 0; visibility: hidden; transition: opacity 0.15s;
+    pointer-events: none;
+  }
+  .nav-dc:hover::after, .nav-dc.show-tip::after { opacity: 1; visibility: visible; }
+  .nav-yt {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  }
+  .nav-yt:hover { border-color: rgba(255, 77, 77, 0.55); background: rgba(255, 77, 77, 0.12); }
+  .nav-yt .bell { color: #ff4d4d; flex: none; }
+  .plat-switch { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+  .plat-switch a {
+    text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .plat-switch a.active { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+  .lang-switch { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+  .lang-switch button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 999px;
+    cursor: pointer; font-family: inherit;
+  }
+  .lang-switch button.active { background: var(--accent); color: #fff; }
+
+  header.hero {
+    border: 1px solid var(--line); border-radius: 20px; padding: 36px;
+    background: linear-gradient(135deg, #1c1f27 0%, #14161b 100%); margin-bottom: 26px;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(255, 90, 60, 0.3);
+    border-radius: 999px; padding: 5px 14px; margin-bottom: 16px;
+  }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; }
+  .subtitle { color: var(--muted); font-size: 15.5px; max-width: 640px; }
+  .disclaimer {
+    margin-top: 16px; padding: 12px 16px; border: 1px solid var(--line);
+    border-left: 3px solid var(--blue); border-radius: 0 12px 12px 0;
+    background: rgba(78, 161, 255, 0.08); color: var(--muted); font-size: 13.5px;
+  }
+  .disclaimer strong { color: var(--text); margin-right: 6px; }
+
+  .prereq { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; margin-bottom: 26px; }
+  .prereq h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 14px; }
+  .prereq ul { list-style: none; display: grid; gap: 10px; }
+  .prereq li { padding-left: 24px; position: relative; }
+  .prereq li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 30px 34px; margin-bottom: 24px; }
+  .step-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .step-num {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px;
+    background: var(--accent-soft); border: 1px solid rgba(255, 90, 60, 0.35);
+    color: var(--accent); font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-head h2 { font-size: 21px; font-weight: 700; }
+  .step-body { display: grid; gap: 14px; }
+  .step-body ol { padding-left: 22px; display: grid; gap: 11px; }
+  .step-body ol li::marker { color: var(--accent); font-weight: 700; }
+
+  .ui-tag {
+    display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    border: 1px solid rgba(255, 90, 60, 0.35); border-radius: 6px; padding: 1px 8px; white-space: nowrap;
+  }
+  code.path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; color: #ffd9d0; background: rgba(255, 90, 60, 0.12);
+    border-radius: 6px; padding: 1px 7px;
+  }
+
+  .tip {
+    border-left: 3px solid var(--blue); background: rgba(78, 161, 255, 0.1);
+    border-radius: 0 12px 12px 0; padding: 12px 16px; font-size: 14.5px;
+  }
+  .tip .tip-label { font-weight: 700; margin-right: 6px; color: var(--text); }
+  .cute { color: var(--muted); font-size: 14px; }
+
+  .latest {
+    border: 1px solid rgba(255, 90, 60, 0.35); border-left: 4px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 14px 14px 0;
+    padding: 16px 20px; margin-bottom: 26px;
+  }
+  .latest h2 { font-size: 15px; margin-bottom: 6px; }
+  .latest p { font-size: 14.5px; }
+
+  /* methods */
+  .methods { display: grid; gap: 16px; }
+  .method { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--panel-2); }
+  .method h3 { font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .method h3 .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(255,90,60,0.3);
+    border-radius: 999px; padding: 2px 9px;
+  }
+  .method p + p { margin-top: 8px; }
+
+  figure { margin-top: 18px; }
+  figure img { display: block; max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+  figure.vertical { max-width: 320px; margin-left: auto; margin-right: auto; }
+  figure.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+  figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  .notes { background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; }
+  .notes h2 { font-size: 16px; margin-bottom: 14px; }
+  .notes ul { list-style: none; display: grid; gap: 10px; }
+  .notes li { padding-left: 22px; position: relative; color: var(--muted); font-size: 14.5px; }
+  .notes li::before { content: "!"; position: absolute; left: 0; top: 1px; color: var(--accent); font-weight: 800; }
+
+  footer { margin-top: 32px; text-align: center; color: var(--muted); font-size: 13px; }
+  .hosted { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+  .hosted svg { opacity: 0.75; flex: none; }
+  .hosted a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .hosted a:hover { color: var(--text); }
+  .credits { color: var(--text); font-size: 12.5px; letter-spacing: 0.01em; margin-bottom: 8px; }
+  .credits .dot { color: var(--muted); margin: 0 8px; }
+  .repo { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  a.star {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  }
+  a.star:hover { border-color: rgba(255, 90, 60, 0.5); }
+  a.star .s { color: #ffc247; }
+  a.repo-link { color: var(--muted); font-size: 12.5px; text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    :root { --pad-x: 12px; }
+    body { padding: 0 var(--pad-x) 40px; }
+    header.hero, .step { padding: 22px 18px; border-radius: 16px; }
+    h1 { font-size: 24px; }
+    .step-head h2 { font-size: 18px; }
+  }
+  .top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+  .brand { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand .accent { color: var(--accent); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lang-bar, .topbar { justify-content: space-between; }</style>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("wmmt6rr-theme");
+    if (!t) { var h = new Date().getHours(); t = (h >= 7 && h < 19) ? "light" : "dark"; }
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "light" ? "#f5f7fa" : "#0f1115");
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<div class="wrap">
+    <header class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">Android Setup Guide</span>
+    <h1 data-i18n="title">Project Reina — Android Install &amp; Resource Import Guide</h1>
+    <p class="subtitle" data-i18n="subtitle">Install the game, import the resource pack, and get into the race.</p>
+    <div class="disclaimer">
+      <strong data-i18n="disclaimerLabel">Disclaimer</strong>
+      <span data-i18n="disclaimerText">This is a fan-made, unofficial mobile port built with the Godot engine. It is not affiliated with or endorsed by the original game's publishers.</span>
+    </div>
+  </header>
+
+  <section class="latest">
+    <h2 data-i18n="latestTitle">Use the latest files</h2>
+    <p data-i18n="latestText">Make sure both the installer and the resource pack are the newest versions. Outdated files may fail to load or miss content.</p>
+  </section>
+
+  <section class="prereq">
+    <h2 data-i18n="prereqTitle">Before you start</h2>
+    <ul>
+      <li data-i18n="prereq1">An Android device with enough free storage for the game and its resources.</li>
+      <li data-i18n="prereq2">The resource pack is required to run the game.</li>
+      <li data-i18n="prereq3">The Story Mode DLC is optional extra content.</li>
+      <li data-i18n="prereq4">Keep both files as ZIP — do not extract them.</li>
+    </ul>
+  </section>
+
+  <!-- Step 1 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <h2 data-i18n="step1Title">Install the game</h2>
+    </div>
+    <div class="step-body">
+      <ol>
+        <li data-i18n="s1l1">Open your file manager and locate the game's installer (APK) file.</li>
+        <li data-i18n="s1l2">Tap the APK file to begin installation.</li>
+      </ol>
+      <figure class="vertical">
+        <img src="assets/file-manager.jpg" alt="File manager showing the installer" data-i18n-alt="fig1Alt">
+        <figcaption data-i18n="fig1Cap">File manager: the installer and the resource pack.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <h2 data-i18n="step2Title">Prepare the files</h2>
+    </div>
+    <div class="step-body">
+      <p data-i18n="s2p1">Two ZIP files are involved — the resource pack and the Story Mode DLC.</p>
+      <div class="tip">
+        <span class="tip-label" data-i18n="tipLabel">Tip</span>
+        <span data-i18n="s2tip">The Story Mode DLC is optional. You can skip it and still play the base game.</span>
+      </div>
+      <figure class="narrow">
+        <img loading="lazy" decoding="async" src="assets/zip-files.jpg" alt="Resource pack and Story Mode DLC" data-i18n-alt="fig2Alt">
+        <figcaption data-i18n="fig2Cap">Resource pack (required) and Story Mode DLC (optional).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <h2 data-i18n="step3Title">Import the resources</h2>
+    </div>
+    <div class="step-body">
+      <div class="methods">
+        <div class="method">
+          <h3><span class="badge" data-i18n="methodABadge">Method A</span><span data-i18n="methodATitle">Pick the ZIP inside the game</span></h3>
+          <p><span data-i18n="mA1">Open the game and tap</span> <span class="ui-tag">Choose Resource ZIP</span><span data-i18n="mA2">, then select the resource pack on your device.</span></p>
+        </div>
+        <div class="method">
+          <h3><span class="badge" data-i18n="methodBBadge">Method B</span><span data-i18n="methodBTitle">Copy the ZIP into the game folder</span></h3>
+          <p><span data-i18n="mB1">Put the ZIP into</span> <code class="path">Download/input/</code><span data-i18n="mB2">. Do not extract it — the game unpacks it by itself.</span></p>
+          <p data-i18n="mB3">Then open the game. It detects and extracts the files automatically.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-label" data-i18n="tipLabel">Tip</span>
+        <span data-i18n="s3tip">Android can also import the Story Mode DLC directly in-game the same way.</span>
+      </div>
+      <figure class="narrow">
+        <img loading="lazy" decoding="async" src="assets/input-folder.jpg" alt="The input folder inside the game data directory" data-i18n-alt="fig3Alt">
+        <figcaption data-i18n="fig3Cap">Put the ZIPs into the input folder — no extraction needed.</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" decoding="async" src="assets/import-progress.jpg" alt="Resource Import screen with the progress bar" data-i18n-alt="fig4Alt">
+        <figcaption data-i18n="fig4Cap">The game shows import progress on its own.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <h2 data-i18n="step4Title">Enter the game</h2>
+    </div>
+    <div class="step-body">
+      <div class="tip">
+        <span class="tip-label" data-i18n="tipLabel">Tip</span>
+        <span data-i18n="carTip1">Long-press a car card to open the tuning screen. Scroll the car list up and down to pick a car — the garage holds up to 10 cars, which is plenty for most players.</span>
+      </div>
+      <p class="cute" data-i18n="carTip2">The first slot is the developer's test save (marked as the developer's), and it can't be deleted yet (´・ω・`)</p>
+      <figure>
+        <img loading="lazy" decoding="async" src="assets/car-select.jpg" alt="Car select screen" data-i18n-alt="fig5Alt">
+        <figcaption data-i18n="fig5Cap">Car-select screen.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2 data-i18n="notesTitle">Troubleshooting notes</h2>
+    <ul>
+      <li data-i18n="n1">Leave the ZIPs compressed. Extracted folders will not be read.</li>
+      <li data-i18n="n2">Keep enough free storage for the extracted resources.</li>
+      <li data-i18n="n3">If resources are not picked up, move the ZIP into the input folder and reopen the game.</li>
+    </ul>
+  </section>
+
+  <section class="community">
+    <h2 data-i18n="commTitle">Community video guides</h2>
+    <p data-i18n="commText">We do not have much time to produce video tutorials ourselves. If community supporters record a walkthrough following this guide and upload it to YouTube, we would be very grateful — we can then embed the video on this page, with credit to its creator. (Video files hosted directly in the GitHub repo would be too large.)</p>
+  </section>
+
+  <div class="repo">
+    <a class="repo-btn" href="https://github.com/xraynet/project-reina-wmmt6rr-godot" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span data-i18n="repoLabel">GitHub Repo</span></a>
+    <a class="md-btn" href="https://github.com/xraynet/project-reina-wmmt6rr-godot/blob/main/android-guide.md" target="_blank" rel="noopener"><span class="md-badge">MD</span><span data-i18n="mdLink">Markdown guide</span></a>
+  </div>
+
+  <section class="comments">
+    <h2 data-i18n="commentsTitle">Comments</h2>
+    <p data-i18n="commentsNote">Installed it, hit a snag, or just want to say hi — leave a note here. Comments live in this repository's GitHub Discussions, so posting needs a GitHub account.</p>
+    <div class="giscus-host" id="giscusHost"></div>
+  </section>
+
+  
+</div>
+
+<script src="assets/seo.js"></script>
+<script>
+const dict = {
+  en: {
+    navHome: "All platforms",
+    eyebrow: "Android Setup Guide",
+    title: "Project Reina — Android Install & Resource Import Guide",
+    subtitle: "Install the game, import the resource pack, and get into the race.",
+    disclaimerLabel: "Disclaimer",
+    disclaimerText: "This is a fan-made, unofficial mobile port built with the Godot engine. It is not affiliated with or endorsed by the original game's publishers.",
+    prereqTitle: "Before you start",
+    latestTitle: "Use the latest files",
+    latestText: "Make sure both the installer and the resource pack are the newest versions. Outdated files may fail to load or miss content.",
+    prereq1: "An Android device with enough free storage for the game and its resources.",
+    prereq2: "The resource pack is required to run the game.",
+    prereq3: "The Story Mode DLC is optional extra content.",
+    prereq4: "Keep both files as ZIP — do not extract them.",
+    step1Title: "Install the game",
+    s1l1: "Open your file manager and locate the game's installer (APK) file.",
+    s1l2: "Tap the APK file to begin installation.",
+    fig1Cap: "File manager: the installer and the resource pack.",
+    fig1Alt: "File manager showing the installer",
+    step2Title: "Prepare the files",
+    s2p1: "Two ZIP files are involved — the resource pack and the Story Mode DLC.",
+    tipLabel: "Tip",
+    s2tip: "The Story Mode DLC is optional. You can skip it and still play the base game.",
+    fig2Cap: "Resource pack (required) and Story Mode DLC (optional).",
+    fig2Alt: "Resource pack and Story Mode DLC",
+    step3Title: "Import the resources",
+    methodABadge: "Method A",
+    methodATitle: "Pick the ZIP inside the game",
+    mA1: "Open the game and tap",
+    mA2: ", then select the resource pack on your device.",
+    methodBBadge: "Method B",
+    methodBTitle: "Copy the ZIP into the game folder",
+    mB1: "Put the ZIP into",
+    mB2: ". Do not extract it — the game unpacks it by itself.",
+    mB3: "Then open the game. It detects and extracts the files automatically.",
+    s3tip: "Android can also import the Story Mode DLC directly in-game the same way.",
+    fig3Cap: "Put the ZIPs into the input folder — no extraction needed.",
+    fig3Alt: "The input folder inside the game data directory",
+    fig4Cap: "The game shows import progress on its own.",
+    fig4Alt: "Resource Import screen with the progress bar",
+    step4Title: "Enter the game",
+    carTip1: "Long-press a car card to open the tuning screen. Scroll the car list up and down to pick a car — the garage holds up to 10 cars, which is plenty for most players.",
+    carTip2: "The first slot is the developer's test save (marked as the developer's), and it can't be deleted yet (´・ω・`)",
+    fig5Cap: "Car-select screen.",
+    fig5Alt: "Car select screen",
+    notesTitle: "Troubleshooting notes",
+    n1: "Leave the ZIPs compressed. Extracted folders will not be read.",
+    n2: "Keep enough free storage for the extracted resources.",
+    n3: "If resources are not picked up, move the ZIP into the input folder and reopen the game.",
+    creditWeb: "Web", creditTut: "Tutorial", creditGame: "Game",
+    footer: "WMMT6RR Godot fan port — mobile and PC, unofficial.",
+    mdLink: "Markdown guide",
+    repoLabel: "GitHub Repo",
+    hosted: "Hosted on GitHub",
+    commTitle: "Community video guides",
+    commText: "We do not have much time to produce video tutorials ourselves. If community supporters record a walkthrough following this guide and upload it to YouTube, we would be very grateful — we can then embed the video on this page, with credit to its creator. (Video files hosted directly in the GitHub repo would be too large.)",
+
+    starLabel: "Star",
+    dcLabel: "Discord",
+    ytLabel: "Subscribe",
+    dcTip: "Go to Discord to download the game and resource packs",
+    dcTipLocked: "Star and Subscribe first to unlock — downloads are in Discord",
+    starTip: "Star on GitHub",
+    ytTip: "Subscribe on YouTube",
+    shareTip: "Share this page",
+    shareLabel: "Share",
+    shareCopied: "Copied!",
+    commentsTitle: "Comments",
+    commentsNote: "Installed it, hit a snag, or just want to say hi — leave a note here. Comments live in this repository's GitHub Discussions, so posting needs a GitHub account.",
+    shareText: "Project Reina — WMMT6RR fan-made Godot mobile port, plus install guides for Android and iOS."
+  },
+  zh: {
+    navHome: "全部平台",
+    eyebrow: "安卓安装指南",
+    title: "Project Reina — 安卓安装与资源导入指南",
+    subtitle: "安装游戏、导入资源包，然后直接开跑。",
+    disclaimerLabel: "免责说明",
+    disclaimerText: "本指南对应一款饭制非官方移动端移植版，基于 Godot 引擎开发；与原作发行方无关联，亦未获得其授权或背书。",
+    prereqTitle: "开始前准备",
+    latestTitle: "请使用最新版本",
+    latestText: "安装包与资源包都请使用最新版本；旧版本可能无法正常加载或缺少内容。",
+    prereq1: "一台剩余存储空间充足的安卓设备，可容纳游戏本体与资源。",
+    prereq2: "资源包为必装内容，游戏本体运行需要。",
+    prereq3: "故事模式 DLC 为可选附加内容。",
+    prereq4: "两个文件都保持 ZIP 格式，不要解压。",
+    step1Title: "安装游戏",
+    s1l1: "打开文件管理器，找到游戏的安装包（APK）。",
+    s1l2: "点击 APK 文件开始安装。",
+    fig1Cap: "文件管理器：安装包与资源包。",
+    fig1Alt: "文件管理器中显示的安装包",
+    step2Title: "准备文件",
+    s2p1: "一共涉及两个 ZIP：资源包与故事模式 DLC。",
+    tipLabel: "建议",
+    s2tip: "故事模式 DLC 是可选的，不装也能正常玩本体。",
+    fig2Cap: "资源包（必装）与故事模式 DLC（可选）。",
+    fig2Alt: "资源包与故事模式 DLC",
+    step3Title: "导入资源",
+    methodABadge: "方式一",
+    methodATitle: "在游戏内选择 ZIP",
+    mA1: "打开游戏，点击",
+    mA2: "，在设备中选中资源包。",
+    methodBBadge: "方式二",
+    methodBTitle: "把 ZIP 放进游戏目录",
+    mB1: "将 ZIP 放入",
+    mB2: "。无需解压，游戏会自行解包。",
+    mB3: "然后打开游戏，游戏会自动检测并解压。",
+    s3tip: "安卓也可以在游戏内直接导入故事模式 DLC，方式相同。",
+    fig3Cap: "把 ZIP 放进 input 文件夹，无需解压。",
+    fig3Alt: "游戏数据目录下的 input 文件夹",
+    fig4Cap: "游戏界面会自行显示导入进度。",
+    fig4Alt: "资源导入界面与进度条",
+    step4Title: "进入游戏",
+    carTip1: "长按车卡可以进入改车界面。车卡列表可上下滑动来选择车辆，车库目前最多支持 10 辆车，基本够用。",
+    carTip2: "第一辆车是开发者用来测试的存档车辆（带有开发者标记），暂不支持删除呢 (´・ω・`)",
+    fig5Cap: "选车界面。",
+    fig5Alt: "选车界面",
+    notesTitle: "常见问题与建议",
+    n1: "保持 ZIP 压缩状态，解压成文件夹后游戏不会读取。",
+    n2: "预留足够空间，用于存放解压后的资源。",
+    n3: "若资源未被识别，把 ZIP 移入 input 文件夹后重新打开游戏。",
+    creditWeb: "网页", creditTut: "教程", creditGame: "游戏",
+    footer: "WMMT6RR Godot 移植版（移动端 · PC）— 饭制非官方。",
+    mdLink: "Markdown 版指南",
+    repoLabel: "GitHub 仓库",
+    hosted: "网站托管于 GitHub",
+    commTitle: "社区视频教程",
+    commText: "我们没有太多时间制作视频教程。如果社区里的支持者参考本指南录制视频并上传到 YouTube，我们会非常感谢 — 之后可以再把视频挂到本页面，并标注提供者署名。（视频文件直接放在 GitHub 上体积太大了。）",
+
+    starLabel: "点星",
+    dcLabel: "Discord",
+    ytLabel: "订阅",
+    dcTip: "前往 Discord 下载游戏与资源包",
+    dcTipLocked: "先点星并订阅，即可解锁 — 游戏与资源包在 Discord 下载",
+    starTip: "在 GitHub 点星",
+    ytTip: "订阅 YouTube 频道",
+    shareTip: "分享本页面",
+    shareLabel: "分享",
+    shareCopied: "已复制！",
+    commentsTitle: "留言与讨论",
+    commentsNote: "装成功了想说一声、遇到问题想问一下，都可以在这里留言。评论保存在本仓库的 GitHub Discussions 中，发言需要登录 GitHub 账号。",
+    shareText: "Project Reina — WMMT6RR 饭制 Godot 移动端移植版，附安卓与 iOS 安装指南。"
+  }
+};
+
+let curLang = "en";
+
+function setLang(lang, persist) {
+  const d = dict[lang];
+  curLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (d[k] !== undefined) el.textContent = d[k];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const k = el.dataset.i18nAlt;
+    if (d[k] !== undefined) el.alt = d[k];
+  });
+  document.getElementById("btn-en").classList.toggle("active", lang === "en");
+  document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+  if (window.applySeo) applySeo(lang);
+  if (window.SiteNav) SiteNav.sync();
+
+  if (persist !== false) { try { localStorage.setItem("wmmt6rr-lang", lang); } catch (e) {} }
+}
+
+
+(function init() {
+  let saved = null;
+  try { saved = localStorage.getItem("wmmt6rr-lang"); } catch (e) {}
+  if (saved === "zh" || saved === "en") { setLang(saved, false); return; }
+  const tag = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+  setLang(/^zh/i.test(tag) ? "zh" : "en", false);
+})();
+</script>
+<script src="assets/nav.js" defer></script>
+<script src="assets/comments.js" defer></script>
+  <footer>
+
+    <div class="credits"><span class="crole" data-i18n="creditWeb">Web</span> <a class="cname" href="https://github.com/xraynet" target="_blank" rel="noopener">Sonic</a><span class="csep">·</span><span class="crole" data-i18n="creditTut">Tutorial</span> <span class="cname">Saku</span><span class="csep">·</span><span class="crole" data-i18n="creditGame">Game</span> <span class="cname">Maplegoat</span></div>
+    <span data-i18n="footer">WMMT6RR Godot fan port — mobile and PC, unofficial.</span>
+    <div class="hosted">
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span data-i18n="hosted">Hosted on GitHub</span>
+      <a href="https://github.com/xraynet/project-reina-wmmt6rr-godot" target="_blank" rel="noopener">GitHub Pages</a>
+    </div>
+    <div class="visits">
+      <a href="https://count.getloli.com/" target="_blank" rel="noopener"><img src="https://count.getloli.com/get/@project-reina-wmmt6rr?theme=rule34" alt="Visitor counter" loading="lazy"></a>
+    </div>
+  </footer>
+</body>
+</html>

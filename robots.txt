@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xraynet.github.io/project-reina-wmmt6rr-godot/sitemap.xml
